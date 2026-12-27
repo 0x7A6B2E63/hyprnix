@@ -164,6 +164,7 @@ let
     comment = "Hyprland managed by UWSM, launched with HyprNix configuration.";
     binPath = "/run/current-system/sw/bin/start-hyprland";
     extraArgs = [
+      "--"
       "--config"
       "${hyConfigPkg}/${p.hy.config.entry}"
     ];
