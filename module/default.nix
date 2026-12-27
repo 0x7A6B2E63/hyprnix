@@ -325,7 +325,7 @@ in
           lib.attrValues
           (lib.map (tool: tool.package))
         ]
-        ++ hyToolsPkg
+        ++ [ hyToolsPkg ]
         ++ lib.optionals p.hy.plugins.enable [ hyPluginsPkg ]
         ++ lib.optionals p.dm.lemurs.enable [ hyLemursPkg ]
         ++ lib.optionals p.dm.sddm.theme.enableThemePackages p.dm.sddm.theme.packages
