@@ -269,6 +269,17 @@ in
           - Neither: use the default Hyprland configuration.
         '';
       }
+      {
+        assertion =
+          lib.count lib.id [
+            p.dm.sddm.enable
+            p.dm.ly.enable
+            p.dm.lemurs.enable
+          ] <= 1;
+        message = ''
+          Hyprnix: there can only be one active display manager.
+        '';
+      }
     ];
 
     programs = {
@@ -292,7 +303,7 @@ in
       defaultSession = lib.mkIf (!p.hy.session.uwsm.enable) (lib.mkDefault hySessionName);
       sessionPackages = lib.mkIf (!p.hy.session.uwsm.enable) [ hySession ];
     }
-    // lib.mkIf p.dm.sddm.enable {
+    // lib.optionalAttrs p.dm.sddm.enable {
       sddm = {
         enable = true;
         package = p.dm.sddm.package;
@@ -301,13 +312,13 @@ in
         settings.Wayland.SessionLogFile = p.dm.sddm.session-log-file;
       };
     }
-    // lib.mkIf p.dm.ly.enable {
+    // lib.optionalAttrs p.dm.ly.enable {
       ly = {
         enable = true;
         inherit (p.dm.ly) package;
       };
     }
-    // lib.mkIf p.dm.lemurs.enable {
+    // lib.optionalAttrs p.dm.lemurs.enable {
       lemurs = {
         enable = true;
         inherit (p.dm.lemurs) package;
