@@ -29,7 +29,7 @@ let
               If you use `qylock`, leave this option empty.
             '';
           };
-          enableThemePackages = lib.mkEnableOption "Enable SDDM themes packages." { };
+          enableThemePackages = lib.mkEnableOption "Enable SDDM themes packages.";
           packages = lib.mkOption {
             type = lib.types.listOf lib.types.package;
             default = [ ];
