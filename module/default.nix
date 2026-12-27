@@ -279,9 +279,9 @@ in
         withUWSM = p.hy.session.uwsm.enable;
         xwayland.enable = p.hy.session.xwayland.enable;
       };
-      xwayland = lib.mkIf p.hy.session.xwayland.enable (
-        lib.mapAttrs (_: lib.mkDefault) (lib.pick [ "package" ] p.hy.session.xwayland)
-      );
+      xwayland = lib.mkIf p.hy.session.xwayland.enable {
+        package = lib.mkDefault p.hy.session.xwayland.package;
+      };
       uwsm = lib.mkIf p.hy.session.uwsm.enable {
         inherit (p.hy.session.uwsm) package;
         waylandCompositors.hyprnix = hyUWSMSession;
