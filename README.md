@@ -3,7 +3,7 @@
 Declarative NixOS module to configure Hyprland, including Hypr tools,
 display managers and advanced customization options.
 
-By: klein.
+By: 0x7A6B2E63.
 
 ## Flake Install
 
@@ -42,29 +42,45 @@ outputs = { self, nixpkgs, nixpkgs-unstable, hyprnix, ... }: {
   hyprnix = {
     enable = true;
 
-    # Hyprland
-    hyprland = {
-      enable = true;
-      # if for some reason you want rename the entry file.
-      config.entry = "yourmom.lua";
-      # path to a directory containing the Hyprland Lua Configuration.
-      config.path = ./my-config;
-      # Inline config of hyprland.
-      # Mutually exclusive with `.config.path`.
-      config.raw = ''
-        hl.config({
-          general = { gaps_in = 5, gaps_out = 20 }
-        })
-      '';
+    g = {
+      hy = {
+        # ...
+      }; # hyprland configuration.
+      dm = {
+        # ...
+      }; # display manager configuration.
     };
 
-    # Display Manager
-    dm.lemurs.enable = true;
+    profiles = {
+      laptop = {
+        hy = {
+          tools = {
+            hyprshutdown.enable = true;
+            hypridle.enable = true;
+            # ...
+          };
+          plugins = {
+            enable = true; # enables installation of plugins packages and HYPR_PLUGIN_DIR
+            packages = [ "hyprbars" "hyprfocus" "hyprgrass" ]; # attrsNames pkgs.hyprlandPlugins;
+            extra = [ ]; # extern derivation (e.g: via flakes or custom hyprland plugins)
+            # we recommend consult: https://github.com/hyprwm/hyprland-plugins/
+          };
+        };
+        dm = {
+          sddm = { };
+          ly = { };
+          lemurs = { };
+          # ...
+        };
+      };
+      desktop = {
+        # ...
+      };
+    };
 
-    # Hypr Tools
-    tools.hyprlock.enable = true;
-    tools.hypridle.enable = true;
-    tools.hyprpicker.enable = true;
+    profile = "laptop"; # "" -> use global | "laptop" -> use profiles.${profile}
+
+    extraPackages = [ ];
   };
 }
 ```

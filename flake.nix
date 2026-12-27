@@ -5,8 +5,8 @@
     { self, ... }@inputs:
     {
       nixosModules = {
+        hyprnix = import ./module;
         default = self.nixosModules.hyprnix;
-        hyprnix = import ./module.nix;
       };
 
       formatter = builtins.mapAttrs (_: pkgs: pkgs.nixfmt) inputs.nixpkgs.legacyPackages;
