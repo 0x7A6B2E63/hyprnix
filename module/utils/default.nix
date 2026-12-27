@@ -13,6 +13,7 @@ let
   ];
 
   hyToolsWithoutCfg = [
+    "hypriv"
     "hyprshot"
     "hyprpicker"
     "hyprcursor"
