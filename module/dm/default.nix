@@ -96,6 +96,14 @@ in
           ];
       extraOptions =
         lib.optionalAttrs (name == "sddm") themeOptions
+        // {
+          session-log-file = lib.mkOption {
+            type = lib.types.str;
+            default = ".local/share/sddm/wayland-session.log";
+            defaultText = lib.literalExpression ".local/share/sddm/wayland-session.log";
+            description = "SDDM wayland session log file path, from `~/`.";
+          };
+        }
         // lib.optionalAttrs (name == "lemurs") lemursOptions;
     }
   );

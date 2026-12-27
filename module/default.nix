@@ -298,6 +298,7 @@ in
         package = p.dm.sddm.package;
         theme = lib.mkIf (p.dm.sddm.theme.name != null) p.dm.sddm.theme.name;
         xwayland.enable = lib.mkDefault p.hy.session.xwayland.enable;
+        settings.Wayland.SessionLogFile = p.dm.sddm.session-log-file;
       };
     }
     // lib.mkIf p.dm.ly.enable {
