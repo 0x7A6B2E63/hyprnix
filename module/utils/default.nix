@@ -10,7 +10,6 @@ let
     "hyprtoolkit"
     "hyprpolkitagent"
     "hyprland-qt-support"
-    "hyprqt6engine"
   ];
 
   hyToolsWithoutCfg = [

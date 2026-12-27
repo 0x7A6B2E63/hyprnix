@@ -78,16 +78,17 @@ let
                 throw "hy-tools: no config source for '${n}'"
             )
           ];
-          exe = lib.getExe tool.package;
+          exe = lib.getExe' tool.package n;
+          exeName = lib.baseNameOf exe;
         in
         ''
-          if [ ! -x "${tool.package}/bin/${exe}" ]; then
-            echo "error: expected executable '${exe}' was not found in ${tool.package}" >&2
+          if [ ! -x "${exe}" ]; then
+            echo "error: expected executable '${exeName}' was not found in ${tool.package}" >&2
             exit 1
           fi
 
           install -m 0444 ${c} "$out/config/${n}.conf"
-          makeWrapper "${tool.package}/bin/${exe}" "$out/bin/${exe}" \
+          makeWrapper "${exe}" "$out/bin/${exeName}" \
             --add-flags ${lib.escapeShellArg "-c $out/config/${n}.conf"}
         ''
       ) (lib.filter (n: lib.hasAttr n p.hy.tools && p.hy.tools.${n}.enable) hyToolsWithCfg)
